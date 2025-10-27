@@ -1,0 +1,61 @@
+<Tistory>
+  <skin>
+    <name>Developer Blog Skin</name>
+    <version>0.1.0</version>
+    <description>Modern, clean, readable, configurable Tistory skin for developer blogs.</description>
+    <author>Inho</author>
+  </skin>
+  <variables>
+    <variable name="layout_width" type="text" label="Layout: Max Width" default="1200px" />
+    <variable name="sidebar_width" type="text" label="Sidebar: Width" default="300px" />
+    <variable name="layout_gap" type="text" label="Layout: Gap" default="20px" />
+
+    <variable name="font_type" type="select" label="Typography: Base Font" default="Pretendard">
+      <option value="Pretendard">Pretendard</option>
+      <option value="Gowun">Gowun</option>
+      <option value="Nanum">Nanum</option>
+      <option value="Jua">Jua</option>
+    </variable>
+    <variable name="font_size" type="text" label="Typography: Base Font Size" default="16px" />
+
+    <variable name="header_banner" type="file" label="Header: Banner Image" />
+    <variable name="header_background" type="color" label="Header: Background Color" default="#ffffff" />
+
+    <variable name="cover_type" type="select" label="Cover: Type" default="card">
+      <option value="card">카드형</option>
+      <option value="list-left">리스트형(썸네일 좌)</option>
+      <option value="list-right">리스트형(썸네일 우)</option>
+      <option value="slider">슬라이드형</option>
+    </variable>
+
+    <variable name="sidebar_right_show" type="checkbox" label="Sidebar: Use and place right" default="true" />
+    <variable name="sidebar_profile_radius" type="select" label="Sidebar: Profile Shape" default="round">
+      <option value="round">원형</option>
+      <option value="square">사각</option>
+    </variable>
+
+    <variable name="adsense_client_id" type="text" label="AdSense: Client ID (ca-pub-...)" default="" />
+
+    <variable name="ads_main_top_show" type="checkbox" label="Ads: Main Top Show" default="false" />
+    <variable name="ads_main_top_slot" type="text" label="Ads: Main Top Slot ID" default="" />
+
+    <variable name="ads_main_bottom_show" type="checkbox" label="Ads: Main Bottom Show" default="false" />
+    <variable name="ads_main_bottom_slot" type="text" label="Ads: Main Bottom Slot ID" default="" />
+
+    <variable name="ads_body_top_show" type="checkbox" label="Ads: Post Top Show" default="false" />
+    <variable name="ads_body_top_slot" type="text" label="Ads: Post Top Slot ID" default="" />
+
+    <variable name="ads_body_bottom_show" type="checkbox" label="Ads: Post Bottom Show" default="false" />
+    <variable name="ads_body_bottom_slot" type="text" label="Ads: Post Bottom Slot ID" default="" />
+
+    <variable name="ads_sidebar_show" type="checkbox" label="Ads: Sidebar Show" default="false" />
+    <variable name="ads_sidebar_slot" type="text" label="Ads: Sidebar Slot ID" default="" />
+
+    <variable name="ads_infeed_show" type="checkbox" label="Ads: In-feed Show" default="false" />
+    <variable name="ads_infeed_interval" type="number" label="Ads: In-feed Interval" default="3" />
+    <variable name="ads_infeed_slot" type="text" label="Ads: In-feed Slot ID" default="" />
+
+    <variable name="ads_multiplex_show" type="checkbox" label="Ads: Multiplex Show" default="false" />
+    <variable name="ads_multiplex_slot" type="text" label="Ads: Multiplex Slot ID" default="" />
+  </variables>
+</Tistory>

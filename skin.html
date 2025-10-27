@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>[##_title_##]</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{
+      --layout-width: [##_var_layout_width_##];
+      --sidebar-width: [##_var_sidebar_width_##];
+      --layout-gap: [##_var_layout_gap_##];
+      --font-family: [##_var_font_type_##], system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Apple SD Gothic Neo, sans-serif;
+      --font-size: [##_var_font_size_##];
+      --header-bg: [##_var_header_background_##];
+    }
+  </style>
+</head>
+<body
+  data-sidebar="[##_var_sidebar_right_show_##]"
+  data-profile-shape="[##_var_sidebar_profile_radius_##]"
+  data-ads-client="[##_var_adsense_client_id_##]"
+  data-ads-main-top-show="[##_var_ads_main_top_show_##]"
+  data-ads-main-top-slot="[##_var_ads_main_top_slot_##]"
+  data-ads-main-bottom-show="[##_var_ads_main_bottom_show_##]"
+  data-ads-main-bottom-slot="[##_var_ads_main_bottom_slot_##]"
+  data-ads-post-top-show="[##_var_ads_body_top_show_##]"
+  data-ads-post-top-slot="[##_var_ads_body_top_slot_##]"
+  data-ads-post-bottom-show="[##_var_ads_body_bottom_show_##]"
+  data-ads-post-bottom-slot="[##_var_ads_body_bottom_slot_##]"
+  data-ads-sidebar-show="[##_var_ads_sidebar_show_##]"
+  data-ads-sidebar-slot="[##_var_ads_sidebar_slot_##]"
+  data-ads-infeed-show="[##_var_ads_infeed_show_##]"
+  data-ads-infeed-interval="[##_var_ads_infeed_interval_##]"
+  data-ads-infeed-slot="[##_var_ads_infeed_slot_##]"
+  data-ads-multiplex-show="[##_var_ads_multiplex_show_##]"
+  data-ads-multiplex-slot="[##_var_ads_multiplex_slot_##]"
+>
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a class="brand" href="/">[##_blogger_##]</a>
+      <nav class="gnb" aria-label="Global Navigation">[##_category_list_##]</nav>
+      <div class="header-actions">
+        <button id="searchToggle" aria-label="Search">🔍</button>
+        <button id="themeToggle" aria-label="Toggle theme">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="searchModal" class="search-modal" aria-hidden="true">
+    <div class="search-modal__inner">
+      <form id="searchForm" role="search" action="/search" method="get">
+        <input id="searchInput" name="q" type="search" placeholder="검색어를 입력하세요" aria-label="Search">
+        <button type="submit">검색</button>
+        <button type="button" id="searchClose" aria-label="Close">닫기</button>
+      </form>
+    </div>
+  </div>
+
+  <main class="container has-sidebar sidebar-right" role="main">
+    <section class="main">
+      <div id="ads-main-top" class="ads-slot"><!-- Main Top Ad --></div>
+
+      <!-- Cover Area: type card | list-left | list-right | slider -->
+      <section id="cover" class="cover" data-type="[##_var_cover_type_##]">
+        <div class="cover__header">추천</div>
+        <div class="cover__viewport">
+          <button class="cover__nav cover__nav--prev" type="button" aria-label="Prev">‹</button>
+          <div class="cover__items">
+            <!-- TODO: Bind Tistory cover items via list repeater -->
+          </div>
+          <button class="cover__nav cover__nav--next" type="button" aria-label="Next">›</button>
+        </div>
+      </section>
+
+      <!-- List Page Template -->
+      <s_list>
+        <section class="post-list" id="postList" data-infeed-interval="[##_var_ads_infeed_interval_##]" data-infeed-slot="[##_var_ads_infeed_slot_##]">
+          <div class="post-list__items">
+            <s_article_rep>
+              <article class="card" itemscope itemtype="http://schema.org/BlogPosting">
+                <a href="[##_article_rep_link_##]" class="card__thumb" aria-label="[##_article_rep_title_##]">
+                  <img src="[##_article_rep_thumbnail_url_##]" alt="" loading="lazy">
+                </a>
+                <div class="card__body">
+                  <h2 class="card__title" itemprop="headline">
+                    <a href="[##_article_rep_link_##]">[##_article_rep_title_##]</a>
+                  </h2>
+                  <div class="card__meta">
+                    <time datetime="[##_article_rep_date_##]">[##_article_rep_date_##]</time>
+                  </div>
+                </div>
+              </article>
+            </s_article_rep>
+          </div>
+          <div id="ads-main-bottom" class="ads-slot"><!-- Main Bottom Ad --></div>
+          <nav class="pagination" aria-label="Pagination">[##_paging_##]</nav>
+        </section>
+      </s_list>
+
+      <!-- Article Page Template -->
+      <s_article>
+        <article id="article" class="post" itemscope itemtype="http://schema.org/Article">
+          <header class="post__header">
+            <div id="ads-post-top" class="ads-slot"><!-- Post Top Ad --></div>
+            <h1 class="post__title" itemprop="headline">[##_title_##]</h1>
+            <meta itemprop="author" content="[##_blogger_##]" />
+          </header>
+          <div class="post__body" id="postBody" itemprop="articleBody">
+            [##_article_contents_##]
+          </div>
+          <footer class="post__footer"></footer>
+          <section class="post__comments" aria-label="Comments">[##_comment_list_##]</section>
+          <section class="post__guestbook" aria-label="Guestbook">[##_guestbook_##]</section>
+          <div id="ads-post-bottom" class="ads-slot"><!-- Post Bottom Ad --></div>
+        </article>
+      </s_article>
+    </section>
+
+    <aside class="sidebar">
+      <div class="sidebar__profile">
+        <img class="sidebar__avatar" src="[##_image_##]" alt="Profile">
+        <div class="sidebar__name">[##_blogger_##]</div>
+      </div>
+      <nav class="sidebar__categories" aria-label="Categories">[##_category_list_##]</nav>
+      <div class="sidebar__widgets"><!-- Tistory sidebar modules --></div>
+      <div id="ads-sidebar" class="ads-slot"><!-- Sidebar Ad --></div>
+    </aside>
+
+    <nav id="toc" class="toc" aria-label="Table of contents"></nav>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">© [##_blogger_##]</div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
